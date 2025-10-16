@@ -12,6 +12,9 @@ http://maven.apache.org/xsd/maven-4.0.0.xsd">
         <java.version>17</java.version>
         <spring.boot.version>3.2.6</spring.boot.version>
         <spring.cloud.function.version>4.1.1</spring.cloud.function.version>
+        <azure.functions.version>3.1.0</azure.functions.version>
+        <azure.functions.maven.plugin.version>1.35.0</azure.functions.maven.plugin.version>
+        <functionAppName>scf-demo-local</functionAppName>
     </properties>
     <dependencyManagement>
         <dependencies>
@@ -30,12 +33,13 @@ http://maven.apache.org/xsd/maven-4.0.0.xsd">
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter</artifactId>
         </dependency>
-        <!-- Web support for function exposure -->
+        <!-- Azure Functions Java Library -->
         <dependency>
-            <groupId>org.springframework.cloud</groupId>
-            <artifactId>spring-cloud-function-web</artifactId>
-            <version>${spring.cloud.function.version}</version>
+            <groupId>com.microsoft.azure.functions</groupId>
+            <artifactId>azure-functions-java-library</artifactId>
+            <version>${azure.functions.version}</version>
         </dependency>
+        <!-- Web support (needed for exception handler) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
@@ -69,6 +73,39 @@ http://maven.apache.org/xsd/maven-4.0.0.xsd">
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+            <!-- Azure Functions Maven Plugin -->
+            <plugin>
+                <groupId>com.microsoft.azure</groupId>
+                <artifactId>azure-functions-maven-plugin</artifactId>
+                <version>${azure.functions.maven.plugin.version}</version>
+                <configuration>
+                    <appName>${functionAppName}</appName>
+                    <resourceGroup>java-functions-group</resourceGroup>
+                    <region>eastus</region>
+                    <runtime>
+                        <os>linux</os>
+                        <javaVersion>17</javaVersion>
+                    </runtime>
+                    <appSettings>
+                        <property>
+                            <name>FUNCTIONS_EXTENSION_VERSION</name>
+                            <value>~4</value>
+                        </property>
+                        <property>
+                            <name>MAIN_CLASS</name>
+                            <value>com.example.scf.DemoApplication</value>
+                        </property>
+                    </appSettings>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>package-functions</id>
+                        <goals>
+                            <goal>package</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>
