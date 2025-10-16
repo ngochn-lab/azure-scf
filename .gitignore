@@ -37,3 +37,9 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### Azure Functions ###
+local.settings.json
+bin/
+obj/
+.azurefunctions/

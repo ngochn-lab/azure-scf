@@ -1,8 +1,8 @@
 spring:
   datasource:
-    url: jdbc:mysql://localhost:3306/spring_cloud_function_demo?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    url: jdbc:mysql://localhost:3307/spring_cloud_function_demo?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
     username: root
-    password: admin
+    password: admin123
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:
